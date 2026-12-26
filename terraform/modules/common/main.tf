@@ -31,6 +31,11 @@ locals {
           forwardKubeDNSToHost = true
         }
       }
+      kubelet = {
+        extraConfig = {
+          serverTLSBootstrap = true
+        }
+      }
     }
     cluster = {
       discovery = {
