@@ -17,6 +17,7 @@ spec:
     - https://charts.external-secrets.io
     - https://github.com/external-secrets/external-secrets
     - https://github.com/alex1989hu/kubelet-serving-cert-approver
+    - https://kubernetes-sigs.github.io/metrics-server/
   destinations:
     - namespace: argocd
       server: https://kubernetes.default.svc
@@ -25,6 +26,8 @@ spec:
     - namespace: default
       server: https://kubernetes.default.svc
     - namespace: external-secrets
+      server: https://kubernetes.default.svc
+    - namespace: kube-system
       server: https://kubernetes.default.svc
     - namespace: kubelet-serving-cert-approver
       server: https://kubernetes.default.svc
