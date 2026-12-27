@@ -159,7 +159,7 @@ jobs:
       - name: Check YAML formatting
         id: fmt
         run: |
-          yamlfmt -conf .config/.yamlfmt -lint k8s/**/*.yaml k8s/**/*.yml 2>&1 | tee yamlfmt-output.txt
+          yamlfmt -conf .config/.yamlfmt -lint 'k8s/**/*.yaml' 'k8s/**/*.yml' 2>&1 | tee yamlfmt-output.txt
           exit ${PIPESTATUS[0]}
         continue-on-error: true
 
@@ -176,7 +176,7 @@ jobs:
             ${output}
             \`\`\`
 
-            Please run \`yamlfmt -conf .config/.yamlfmt k8s/\` locally and commit the changes.`;
+            Please run \`yamlfmt -conf .config/.yamlfmt 'k8s/**/*.yaml' 'k8s/**/*.yml'\` locally and commit the changes.`;
 
             github.rest.issues.createComment({
               issue_number: context.issue.number,

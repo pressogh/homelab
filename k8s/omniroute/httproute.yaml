@@ -1,0 +1,41 @@
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: omniroute-route
+  namespace: omniroute
+  annotations:
+    argocd.argoproj.io/sync-wave: "4"
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: internal-gw
+      namespace: gateway-internal
+      sectionName: https-wild-terminate
+  hostnames:
+    - omniroute.home.arpa
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      # Envoy cuts responses at 15s unless the route timeout is disabled; LLM streams run longer.
+      timeouts:
+        request: 0s
+      filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            add:
+              - name: Strict-Transport-Security
+                value: "max-age=31536000; includeSubDomains; preload"
+              - name: X-Content-Type-Options
+                value: "nosniff"
+              - name: X-Frame-Options
+                value: "DENY"
+      backendRefs:
+        - name: omniroute
+          group: ""
+          kind: Service
+          port: 20128
+          weight: 1
