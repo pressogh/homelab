@@ -1,0 +1,7 @@
+image:
+  tag: "3.8.56"
+  pullPolicy: IfNotPresent
+secrets:
+  existingSecret: omniroute-secrets
+config:
+  liveWsAllowedOrigins: "https://omniroute.home.arpa"
