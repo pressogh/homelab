@@ -10,16 +10,13 @@ metadata:
     - resources-finalizer.argocd.argoproj.io
 spec:
   project: workloads
-  sources:
-    - repoURL: https://github.com/cheaper-inference/OmniRoute.git
-      path: deploy/helm/omniroute
-      targetRevision: v3.8.56
-      helm:
-        valueFiles:
-          - $values/k8s/omniroute/values/values.yaml
-    - repoURL: https://github.com/pressogh/homelab.git
-      targetRevision: main
-      ref: values
+  source:
+    repoURL: https://github.com/pressogh/homelab.git
+    targetRevision: main
+    path: k8s/omniroute/chart
+    helm:
+      valueFiles:
+        - /k8s/omniroute/values/values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: omniroute
