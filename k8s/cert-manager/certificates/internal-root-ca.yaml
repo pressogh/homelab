@@ -8,6 +8,7 @@ metadata:
     argocd.argoproj.io/sync-wave: "1"
 spec:
   isCA: true
+  duration: 87600h
   commonName: "Homelab Internal Root CA"
   subject:
     organizations:
@@ -21,6 +22,15 @@ spec:
   usages:
     - cert sign
     - crl sign
+  nameConstraints:
+    critical: true
+    permitted:
+      dnsDomains:
+        - home.arpa
+        # Every SAN of bitwarden-tls-certs must fall inside a permitted domain.
+        - cluster.local
+        - svc
+        - bitwarden-sdk-server
   secretName: internal-root-ca
   privateKey:
     algorithm: ECDSA
