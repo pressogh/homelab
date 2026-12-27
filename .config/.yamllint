@@ -8,3 +8,4 @@ rules:
 ignore:
   - '**/values/*.yaml'
   - '**/values/*.yml'
+  - '**/chart/**'

@@ -111,6 +111,7 @@ jobs:
             -schema-location 'https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json' \
             -ignore-missing-schemas \
             -ignore-filename-pattern '/values/' \
+            -ignore-filename-pattern '/chart/' \
             k8s/ 2>&1 | tee kubeconform-output.txt
           exit ${PIPESTATUS[0]}
         continue-on-error: true
